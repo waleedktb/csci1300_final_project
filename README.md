@@ -27,3 +27,7 @@ Start as a rookie racer, compete against opponents at night, upgrade your car, a
 ## Extra credit
 
 None
+
+## Theme
+
+S4 Racing is a car racing game where the player starts as a rookie driver with a starter car. The player can race on different tracks, earn money, and upgrade their car to become faster. The game focuses on street racing, car upgrades, and building a better racing career over time.
