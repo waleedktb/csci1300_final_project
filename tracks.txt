@@ -1,0 +1,4 @@
+City_Circuit 2 500
+Mountain_Pass 4 900
+Desert_Run 3 700
+Night_Highway 5 1200

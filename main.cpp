@@ -1,7 +1,10 @@
 #include <iostream>
+#include <fstream>
+#include <vector>
 #include <limits>
 #include "PlayerCar.h"
 #include "RaceTrack.h"
+
 using namespace std;
 
 void clearInput()
@@ -13,8 +16,43 @@ void clearInput()
 int main()
 {
     PlayerCar player("Racer", "BMW", "M2", 260, 7.5);
-    RaceTrack track("Night City Circuit", 5, 300);
 
+    vector<RaceTrack> tracks;
+    ifstream trackFile("tracks.txt");
+
+    string trackName;
+    int difficulty;
+    int prize;
+
+    if (!trackFile.is_open())
+    {
+        cout << "Could not open tracks.txt" << endl;
+        return 1;
+    }
+
+    while (trackFile >> trackName >> difficulty >> prize)
+    {
+        for (int i = 0; i < trackName.length(); i++)
+        {
+            if (trackName[i] == '_')
+            {
+                trackName[i] = ' ';
+            }
+        }
+
+        RaceTrack newTrack(trackName, difficulty, prize);
+        tracks.push_back(newTrack);
+    }
+
+    trackFile.close();
+
+    if (tracks.size() == 0)
+    {
+        cout << "No race tracks were loaded." << endl;
+        return 1;
+    }
+
+    int selectedTrack = 0;
     int choice = 0;
     bool running = true;
 
@@ -25,7 +63,7 @@ int main()
         cout << endl;
         cout << "===== Main Menu =====" << endl;
         cout << "1. View racer and car" << endl;
-        cout << "2. View race track" << endl;
+        cout << "2. Choose race track" << endl;
         cout << "3. Start race" << endl;
         cout << "4. Upgrade car" << endl;
         cout << "5. Quit" << endl;
@@ -48,11 +86,43 @@ int main()
         else if (choice == 2)
         {
             cout << endl;
-            track.displayTrack();
+            cout << "===== Race Tracks =====" << endl;
+
+            for (int i = 0; i < tracks.size(); i++)
+            {
+                cout << endl;
+                cout << i + 1 << "." << endl;
+                tracks[i].displayTrack();
+            }
+
+            cout << endl;
+            cout << "Choose a track: ";
+            cin >> selectedTrack;
+
+            if (cin.fail())
+            {
+                clearInput();
+                selectedTrack = 0;
+                cout << "Invalid input." << endl;
+            }
+            else if (selectedTrack < 1 || selectedTrack > tracks.size())
+            {
+                selectedTrack = 0;
+                cout << "Invalid track." << endl;
+            }
+            else
+            {
+                selectedTrack--;
+
+                cout << endl;
+                cout << "Track selected:" << endl;
+                tracks[selectedTrack].displayTrack();
+            }
         }
         else if (choice == 3)
         {
-            track.startRace(player);
+            cout << endl;
+            tracks[selectedTrack].startRace(player);
         }
         else if (choice == 4)
         {
