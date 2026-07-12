@@ -2,6 +2,7 @@
 #include <iostream>
 using namespace std;
 
+// Default race track constructor
 RaceTrack::RaceTrack()
 {
     trackName = "Practice Track";
@@ -9,6 +10,7 @@ RaceTrack::RaceTrack()
     prizeMoney = 100;
 }
 
+// Creates a race track with custom values
 RaceTrack::RaceTrack(string name, int trackDifficulty, int prize)
 {
     trackName = name;
@@ -31,6 +33,7 @@ int RaceTrack::getPrizeMoney() const
     return prizeMoney;
 }
 
+// Displays the selected race track
 void RaceTrack::displayTrack() const
 {
     cout << "Track: " << trackName << endl;
@@ -38,12 +41,9 @@ void RaceTrack::displayTrack() const
     cout << "Prize Money: $" << prizeMoney << endl;
 }
 
-void RaceTrack::startRace(PlayerCar& player)
+// Determines whether the player wins the race
+bool RaceTrack::raceWon(double playerRating) const
 {
-    cout << endl;
-    cout << "Starting race at " << trackName << "..." << endl;
-
-    double playerRating = player.getSpeedRating();
     double neededRating = difficulty * 20.0;
 
     cout << "Your speed rating: " << playerRating << endl;
@@ -51,13 +51,8 @@ void RaceTrack::startRace(PlayerCar& player)
 
     if (playerRating >= neededRating)
     {
-        cout << "You won the race!" << endl;
-        player.addMoney(prizeMoney);
-        player.addWin();
-        cout << "You earned $" << prizeMoney << endl;
+        return true;
     }
-    else
-    {
-        cout << "You lost the race. Upgrade your car and try again." << endl;
-    }
+
+    return false;
 }

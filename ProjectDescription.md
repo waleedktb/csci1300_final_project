@@ -2,52 +2,100 @@
 
 ## Theme
 
-The game is based on night street racing. The player begins as a rookie racer and competes against other racers at different locations around the city to become the night racing champion.
+The game is based on night street racing. The player begins as a rookie racer with a BMW M2 and competes at different racing locations around the city to become the night racing champion.
 
-## Planned Classes
-
-### Player
-Stores the player's information such as name, money, reputation, and current car.
+## Classes
 
 ### Car
-Stores information about the player's car, including its model, speed, durability, and upgrades.
 
-### Race
-Handles racing events, race results, rewards, and progression.
+Stores information about a car, including its make, model, horsepower, and handling.
 
-### Opponent
-Stores information about rival racers and their cars.
+### PlayerCar
 
-### Garage
-Allows the player to repair and upgrade their car.
+Stores the player's name, money, wins, current night, car durability, current location, and inventory. The PlayerCar class stores Item objects in a vector.
 
-## Limited Resource
+### Item
 
-The player must manage money and car durability. Money is earned by winning races and spent on repairs and upgrades. Car durability decreases after races.
+Stores an item's name, type, and value.
+
+### Character
+
+Stores a character's name, role, location, dialogue, reward, and interaction status.
+
+### RaceTrack
+
+Stores a track's name, difficulty, and prize money. It also checks whether the player's car rating is high enough to win.
+
+## Limited Resources
+
+The player must manage money and car durability.
+
+Money is earned by winning races and can be spent on upgrades and repairs.
+
+Car durability decreases after every race. If the car reaches zero durability, the player must repair it before racing again.
 
 ## Time System
 
-The game uses a night system. Each race takes place during one night, and the player progresses through multiple nights.
+The game uses a night system. Each race moves the game forward by one night.
 
-## Extra Credit
+The player has 10 nights to collect every racing trophy and become champion.
 
-None.
+## Characters
+
+The game includes four meaningful characters:
+
+* Marcus is a veteran racer who gives handling advice and Racing Gloves.
+* Lena is a mechanic who warns the player about durability and gives a Repair Kit.
+* Dante is a street racer who gives horsepower advice and a Turbo Part.
+* S4 is the current night champion who explains the championship goal and gives a Champion Hint.
+
+## Locations
+
+The player can visit four racing locations:
+
+* City Circuit
+* Mountain Pass
+* Desert Run
+* Night Highway
+
+Each location has a race track and a character the player can interact with.
+
+## Inventory
+
+The player's inventory stores trophies and character rewards.
+
+The player can view inventory items and sell items for money.
 
 ## Tradeoff System
 
 The player can choose between a Safe Garage and a Street Mechanic.
 
-- Safe Garage costs more money but always repairs the car correctly.
-- Street Mechanic is cheaper but has a chance to perform lower-quality repairs.
+The Safe Garage costs more money but repairs more durability.
+
+The Street Mechanic is cheaper but repairs less durability. Using the Street Mechanic several times can change the championship ending.
 
 ## Map Style
 
-The game uses a city map with multiple racing locations where the player can choose which race to enter.
+The game uses a text-based city map that displays the four racing locations and the player's current location.
+
+## Game Loop
+
+The game repeatedly displays the player's current night, money, wins, durability, location, and championship progress.
+
+The player then selects an action from the main menu.
+
+The game continues until the player wins, loses, or quits.
 
 ## Win Condition
 
-The player wins by defeating all rival racers and becoming the city night racing champion.
+The player wins by collecting one trophy from every racing location before the 10-night limit.
 
 ## Lose Condition
 
-The player loses if their car reaches zero durability and they do not have enough money to repair it.
+The player loses if the final night passes before every trophy is collected.
+
+The player can also lose if the car reaches zero durability and the player does not have enough money for the cheapest repair.
+
+## Extra Credit
+
+None.

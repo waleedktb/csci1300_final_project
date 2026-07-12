@@ -1,7 +1,6 @@
 #ifndef RACETRACK_H
 #define RACETRACK_H
 
-#include "PlayerCar.h"
 #include <string>
 using namespace std;
 
@@ -21,7 +20,7 @@ public:
     int getPrizeMoney() const;
 
     void displayTrack() const;
-    void startRace(PlayerCar& player);
+    bool raceWon(double playerRating) const;
 };
 
 #endif
